@@ -178,7 +178,7 @@
     </div>
     <button class="start-learning" data-action="learn"><span class="start-icon">▶</span><span class="start-copy"><small>Your next step</small><strong>Start Learning</strong><span id="startText">Practice your next words</span></span><span class="start-arrow">›</span></button>
     <aside class="buddy" id="buddyHome" data-mood="ready" data-outfit="classic"><svg class="buddy-art" role="img" aria-label="Dein freundlicher Schimpanse"><use href="#chimp-art"/></svg><div class="buddy-bubble"><small>Dein Lernbegleiter</small><p id="buddyHomeText">Hi! Lass uns zusammen Englisch üben.</p></div></aside>
-    <p class="tiny">Aktueller Wortschatz: Buchseite 221 · 19 Vokabeln</p>
+    <p class="tiny" id="currentVocabulary">Aktueller Wortschatz: Buchseiten 221–224</p>
     <div class="quick">
       <div class="card"><small>HEUTE FÄLLIG</small><b id="dueCount">0</b><small>Wörter warten auf dich</small></div>
       <div class="card"><small>BESTE BLITZRunde</small><b id="homeHighscore">0 ⚡</b><small>richtige Antworten</small></div>
@@ -257,13 +257,13 @@
     <button class="mode premium-button" data-action="gaps"><span class="mode-icon">🧩</span><span><strong>Fill in the gap</strong><span>Kurze englische Lückensätze mit deutschem Hinweis</span></span><b class="chev">›</b></button>
     <p class="tiny">Tippe das fehlende Wort oder die Wortgruppe passend in den Satz. Danach siehst du den vollständigen Satz mit Erklärung. Fehler kommen am Ende noch einmal dran.</p>
     <div class="gap-summary" id="gapSummary" role="status" hidden></div>
-    <div class="section-title"><h2>Frühere Einheiten</h2></div>
+    <div class="section-title"><h2>Alle Einheiten</h2></div>
     <div id="premiumLessons"></div>
     <p class="tiny">Du kannst hier jederzeit üben. Dein Lernstand wird gespeichert.</p>
   </section>
 </main>
 <script>
-  // Ausschließlich die Haupt-Vokabelliste auf Buchseite 221 (19.11.2026).
+  // Ausschließlich die Vokabellisten der hochgeladenen Buchseiten 221–224.
   const words = [
     {id:'take',en:'(to) take',enAnswers:['take','to take'],de:['nehmen','mitnehmen','bringen']},
     {id:'say',en:'(to) say',enAnswers:['say','to say'],de:['sagen']},
@@ -283,7 +283,73 @@
     {id:'answer-to-question',en:'the answer to the question',enAnswers:['answer to the question'],de:['die antwort auf die frage','antwort auf die frage']},
     {id:'use',en:'(to) use',enAnswers:['use','to use'],de:['benutzen','verwenden']},
     {id:'here-you-are',en:'Here you are.',de:['bitte schön','bitteschön','hier bitte','hier, bitte']},
-    {id:'youre-welcome',en:'You’re welcome.',enAnswers:['you are welcome'],de:['bitte','gern geschehen','gerne geschehen','nichts zu danken']}
+    {id:'youre-welcome',en:'You’re welcome.',enAnswers:['you are welcome'],de:['bitte','gern geschehen','gerne geschehen','nichts zu danken']},
+    {id:'ask',page:222,en:'(to) ask',enAnswers:['ask','to ask'],de:['fragen']},
+    {id:'classroom',page:222,noun:true,en:'classroom',de:['das klassenzimmer','klassenzimmer']},
+    {id:'timetable',page:222,noun:true,en:'timetable',de:['der stundenplan','stundenplan']},
+    {id:'lesson',page:222,noun:true,en:'lesson',de:['die stunde','stunde','die unterrichtsstunde','unterrichtsstunde']},
+    {id:'theyre',page:222,en:'they’re (= they are)',enAnswers:['they are'],de:['sie sind']},
+    {id:'they-arent',page:222,en:'they aren’t',enAnswers:['they are not',"they're not"],de:['sie sind nicht']},
+    {id:'room',page:222,noun:true,en:'room',de:['der raum','raum','das zimmer','zimmer']},
+    {id:'asleep',page:222,en:'(to) be asleep',enAnswers:['be asleep','to be asleep'],de:['schlafen']},
+    {id:'hes',page:222,en:'he’s (= he is)',enAnswers:['he is'],de:['er ist']},
+    {id:'he-isnt',page:222,en:'he isn’t (= he is not)',enAnswers:['he is not',"he's not"],de:['er ist nicht']},
+    {id:'think',page:222,en:'(to) think',enAnswers:['think','to think'],de:['denken','meinen','glauben','finden']},
+    {id:'be-right',page:222,en:'(to) be right',enAnswers:['be right','to be right'],de:['recht haben']},
+    {id:'were',page:222,en:'we’re (= we are)',enAnswers:['we are'],de:['wir sind']},
+    {id:'all',page:222,en:'all',de:['alle','alles']},
+    {id:'break',page:222,noun:true,en:'break',de:['die pause','pause']},
+    {id:'soon',page:222,en:'soon',de:['bald']},
+    {id:'minute',page:222,noun:true,en:'minute',de:['die minute','minute']},
+    {id:'shes',page:222,en:'she’s (= she is)',enAnswers:['she is'],de:['sie ist']},
+    {id:'people',page:223,noun:true,en:'people',de:['die leute','leute','die menschen','menschen']},
+    {id:'after-lesson',page:223,en:'after lesson 1',enAnswers:['after lesson one','after the first lesson'],de:['nach der ersten unterrichtsstunde','nach der ersten stunde']},
+    {id:'after-school',page:223,en:'after school',de:['nach der schule']},
+    {id:'girl',page:223,noun:true,en:'girl',de:['das mädchen','mädchen']},
+    {id:'boy',page:223,noun:true,en:'boy',de:['der junge','junge']},
+    {id:'message',page:223,noun:true,en:'message',de:['die nachricht','nachricht','die mitteilung','mitteilung']},
+    {id:'lucky',page:223,en:'(to) be lucky',enAnswers:['be lucky','to be lucky'],de:['glück haben']},
+    {id:'see-you',page:223,en:'See you.',de:['bis dann','tschüs','tschüss']},
+    {id:'day',page:223,noun:true,en:'day',de:['der tag','tag']},
+    {id:'week',page:223,noun:true,en:'week',de:['die woche','woche']},
+    {id:'on-monday',page:223,en:'on Monday',de:['am montag']},
+    {id:'monday',page:223,noun:true,en:'Monday',de:['der montag','montag']},
+    {id:'tuesday',page:223,noun:true,en:'Tuesday',de:['der dienstag','dienstag']},
+    {id:'wednesday',page:223,noun:true,en:'Wednesday',de:['der mittwoch','mittwoch']},
+    {id:'thursday',page:223,noun:true,en:'Thursday',de:['der donnerstag','donnerstag']},
+    {id:'friday',page:223,noun:true,en:'Friday',de:['der freitag','freitag']},
+    {id:'saturday',page:223,noun:true,en:'Saturday',de:['der samstag','samstag','sonnabend','der sonnabend']},
+    {id:'sunday',page:223,noun:true,en:'Sunday',de:['der sonntag','sonntag']},
+    {id:'subject',page:223,noun:true,en:'subject',de:['das fach','fach','das schulfach','schulfach']},
+    {id:'assembly',page:223,noun:true,en:'assembly',de:['die schulversammlung','schulversammlung']},
+    {id:'history',page:223,noun:true,en:'history',de:['die geschichte','geschichte']},
+    {id:'geography',page:223,noun:true,en:'geography',de:['die geografie','geografie','die geographie','geographie','die erdkunde','erdkunde']},
+    {id:'lunch',page:223,noun:true,en:'lunch',de:['das mittagessen','mittagessen']},
+    {id:'maths',page:223,noun:true,en:'maths',enAnswers:['math','mathematics'],de:['die mathe','mathe','die mathematik','mathematik']},
+    {id:'art',page:223,noun:true,en:'art',de:['die kunst','kunst']},
+    {id:'science',page:224,noun:true,en:'science',de:['die naturwissenschaft','naturwissenschaft','die naturwissenschaften','naturwissenschaften']},
+    {id:'french',page:224,en:'French',de:['französisch']},
+    {id:'design-technology',page:224,noun:true,en:'design and technology',enAnswers:['design & technology','DT','D&T'],de:['das werken','werken','der werkunterricht','werkunterricht']},
+    {id:'computing',page:224,noun:true,en:'computing',de:['die informatik','informatik']},
+    {id:'pe',page:224,noun:true,en:'PE (physical education)',enAnswers:['PE','physical education'],de:['der schulsport','schulsport','der sport','sport']},
+    {id:'biology',page:224,noun:true,en:'biology',de:['die biologie','biologie']},
+    {id:'because',page:224,en:'because',de:['weil']},
+    {id:'hard',page:224,en:'hard',de:['schwer','schwierig','hart']},
+    {id:'german',page:224,en:'German',de:['deutsch','deutsche','deutscher','deutsche/r']},
+    {id:'place',page:224,noun:true,en:'place',de:['der ort','ort','der platz','platz']},
+    {id:'alone',page:224,en:'alone',de:['allein','alleine']},
+    {id:'our',page:224,en:'our',de:['unser','unsere','unser/e']},
+    {id:'bag',page:224,noun:true,en:'bag',de:['die tasche','tasche']},
+    {id:'canteen',page:224,noun:true,en:'canteen',de:['die kantine','kantine','die mensa','mensa','die schulmensa','schulmensa']},
+    {id:'corridor',page:224,noun:true,en:'corridor',de:['der korridor','korridor','der flur','flur']},
+    {id:'map',page:224,noun:true,en:'map',de:['die landkarte','landkarte','der stadtplan','stadtplan']},
+    {id:'building',page:224,noun:true,en:'building',de:['das gebäude','gebäude']},
+    {id:'hall',page:224,noun:true,en:'hall',de:['die halle','halle','der saal','saal','der flur','flur','die diele','diele']},
+    {id:'near',page:224,en:'near',de:['nahe','nahe bei','in der nähe von','in der nähe']},
+    {id:'maybe',page:224,en:'maybe',de:['vielleicht']},
+    {id:'really',page:224,en:'really',de:['wirklich']},
+    {id:'always',page:224,en:'always',de:['immer']},
+    {id:'food',page:224,noun:true,en:'food',de:['das essen','essen','die lebensmittel','lebensmittel','das futter','futter']}
   ];
   // Frühere Einheiten bleiben ausschließlich über Premium erreichbar.
   const premiumLessons = [
@@ -331,6 +397,8 @@
       {id:'again',en:'again',de:['wieder','noch einmal','nochmal','noch mal']}, {id:'window',noun:true,en:'window',de:['das fenster','fenster']}, {id:'yes',en:'yes',de:['ja']}, {id:'go',en:'(to) go',enAnswers:['go','to go'],de:['gehen','fahren']}, {id:'to',en:'to',de:['zu','nach']}, {id:'toilet',noun:true,en:'toilet',de:['die toilette','toilette']}, {id:'now',en:'now',de:['nun','jetzt']}
     ]}
   ];
+  premiumLessons.push({title:'Classroom phrases',pages:'Buchseite 221',words:words.slice(0,19)});
+  for(const page of [222,223,224]) premiumLessons.push({title:page===222?'Lessons & classroom':page===223?'Days & subjects':'Subjects & school places',pages:'Buchseite '+page,words:words.filter(word=>word.page===page)});
   const archiveWords = [...new Map(premiumLessons.flatMap(lesson=>lesson.words).map(word=>[word.id,word])).values()];
   // Antworten sind an die jeweilige Satzlücke gebunden: z.B. „listen“ vor „to“.
   const gapExercises = [
@@ -375,13 +443,13 @@
     {wordId:'ruler',sentence:'I can draw a line with my ____.',hint:'Lineal',answers:['ruler'],explanation:'„With my ruler“ heißt „mit meinem Lineal“.'},
     {wordId:'teacher',sentence:'Mr Lee is our ____.',hint:'Lehrer',answers:['teacher'],explanation:'„Our teacher“ heißt „unser Lehrer“ oder „unsere Lehrerin“.'}
   ];
-  const KEY='vocabulary-lesson-6-v1';
+  const KEY='vocabulary-lesson-7-v1';
   const stages={neu:'Neu',lernen:'Lernen',unsicher:'Unsicher',sicher:'Sicher',gemeistert:'Gemeistert'};
   const buddyLooks=[{id:'classic',label:'Classic',icon:'🐾',xp:0},{id:'cap',label:'Cool cap',icon:'🧢',xp:100},{id:'glasses',label:'Smart glasses',icon:'👓',xp:300}];
   let buddySession={correct:0,wrong:0,streak:0,unlocks:1,summary:'',summaryMood:'ready'};
   const defaultProgress=()=>({name:'',age:'',hobbies:'',buddyOutfit:'classic',xp:0,highscore:0,records:{},stats:{correct:0,wrong:0},words:{},archiveWords:{}});
   let data=load(), training={mode:'learn',queue:[],current:null,asked:0,total:10,answered:false,hearts:3}, blitz={active:false,correct:0,wrong:0,streak:0,longest:0,current:null,ends:0,tick:null,next:null};
-  function load(){ try { const saved=JSON.parse(localStorage.getItem(KEY)); if(saved && saved.words) return {...defaultProgress(),...saved,words:Object.fromEntries(Object.entries(saved.words).filter(([id])=>words.some(word=>word.id===id))),archiveWords:Object.fromEntries(Object.entries(saved.archiveWords||{}).filter(([id])=>archiveWords.some(word=>word.id===id)))}; const previous=JSON.parse(localStorage.getItem('vocabulary-lesson-5-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-4-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-3-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-2-v1'))||JSON.parse(localStorage.getItem('wortwirbel-v1'))||{}; return {...defaultProgress(),name:previous.name||'',age:previous.age||'',hobbies:previous.hobbies||''}; } catch(e){ return defaultProgress(); } }
+  function load(){ try { const saved=JSON.parse(localStorage.getItem(KEY)); if(saved && saved.words) return {...defaultProgress(),...saved,words:Object.fromEntries(Object.entries(saved.words).filter(([id])=>words.some(word=>word.id===id))),archiveWords:Object.fromEntries(Object.entries(saved.archiveWords||{}).filter(([id])=>archiveWords.some(word=>word.id===id)))}; const previous=JSON.parse(localStorage.getItem('vocabulary-lesson-6-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-5-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-4-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-3-v1'))||JSON.parse(localStorage.getItem('vocabulary-lesson-2-v1'))||JSON.parse(localStorage.getItem('wortwirbel-v1'))||{}; return {...defaultProgress(),name:previous.name||'',age:previous.age||'',hobbies:previous.hobbies||'',buddyOutfit:previous.buddyOutfit||'classic',xp:previous.xp||0,archiveWords:Object.fromEntries(Object.entries({...previous.archiveWords,...previous.words}).filter(([id])=>archiveWords.some(word=>word.id===id) && !words.some(word=>word.id===id)))}; } catch(e){ return defaultProgress(); } }
   function save(){ localStorage.setItem(KEY,JSON.stringify(data)); renderHome(); }
   function record(id){ const records=words.some(word=>word.id===id)?data.words:data.archiveWords; if(!records[id]) records[id]={correct:0,wrong:0,streak:0,next:0,status:'neu',last:0}; return records[id]; }
   function normalize(s){ return (s||'').toLowerCase().trim().replace(/[’']/g,'').replace(/[.!?,;:…]/g,'').replace(/\s*\/\s*/g,' / ').replace(/ß/g,'ss').replace(/\s+/g,' ').trim(); }
@@ -448,7 +516,7 @@
   function level(){ return Math.floor(data.xp/100)+1; }
   function renderHome(){ const due=dueWords().filter(w=>record(w.id).next<=Date.now() && wordStatus(w)!=='gemeistert').length; const hard=difficult(), hasName=Boolean(data.name); document.getElementById('welcomeTitle').textContent=hasName?'Hello, '+data.name+'! 👋':'What’s your name?'; document.getElementById('welcomeSub').textContent=hasName?'Jede Wiederholung macht dich ein Stück sicherer.':'Tippe deinen Namen ein – dann kann dich Vocabulary persönlich begrüßen.'; document.getElementById('nameForm').style.display=hasName?'none':'flex'; document.getElementById('changeName').hidden=!hasName; document.getElementById('profileText').textContent=hasName ? 'Hi, '+data.name+'! Edit your details' : 'Add your name, age and hobbies'; document.getElementById('xpTop').textContent='⭐ '+data.xp+' XP'; document.getElementById('levelLabel').textContent='Level '+level()+' · '+(level()===1?'Startklar':'Lernprofi'); document.getElementById('levelXP').textContent=(data.xp%100)+' / 100 XP'; document.getElementById('levelBar').style.width=(data.xp%100)+'%'; document.getElementById('dueCount').textContent=due||'✨'; document.getElementById('homeHighscore').textContent=data.highscore+' ⚡'; document.getElementById('startText').textContent=due ? due+' words are ready for you' : 'Practice your next words'; document.getElementById('hardText').textContent=hard.length ? hard.length+' Wort'+(hard.length===1?'':'e')+' brauchen Extra-Übung' : 'Noch keine Problemwörter'; renderCompanion(); }
   function showPremium(){
-    document.getElementById('premiumSummary').textContent=archiveWords.length+' Vokabeln aus '+premiumLessons.length+' früheren Einheiten – alles an einem Ort.';
+    document.getElementById('premiumSummary').textContent=archiveWords.length+' Vokabeln aus '+premiumLessons.length+' Einheiten – alles an einem Ort.';
     document.getElementById('premiumLessons').innerHTML=premiumLessons.map((lesson,index)=>'<button class="mode" data-action="premium-train" data-bank="'+index+'"><span class="mode-icon">📚</span><span><strong>'+lesson.title+'</strong><span>'+lesson.pages+' · '+lesson.words.length+' Vokabeln</span></span><b class="chev">›</b></button>').join('');
     setBuddy('Premium',buddySession.summary?buddySession.summaryMood:'ready',buddySession.summary||'Wörter oder Sätze? Du entscheidest. Ich bin dabei!');
     setScreen('premium');
@@ -560,6 +628,7 @@
   function showProgress(){ const counts={neu:0,lernen:0,unsicher:0,sicher:0,gemeistert:0}; words.forEach(w=>counts[wordStatus(w)]++); document.getElementById('newN').textContent=counts.neu; document.getElementById('learningN').textContent=counts.lernen; document.getElementById('uncertainN').textContent=counts.unsicher; document.getElementById('safeN').textContent=counts.sicher; document.getElementById('masteredN').textContent=counts.gemeistert; document.getElementById('progressBar').style.width=((counts.sicher+counts.gemeistert)/words.length*100)+'%'; const items=difficult().slice(0,8); const list=document.getElementById('hardList'), empty=document.getElementById('hardEmpty'); list.innerHTML=items.map(x=>'<li><span>'+x.word.en+'</span><span class="status">'+stages[x.r.status]+'</span></li>').join(''); empty.style.display=items.length?'none':'block'; setScreen('progress'); }
   document.getElementById('answerForm').addEventListener('submit',submitTraining); document.getElementById('nextButton').addEventListener('click',nextTraining); document.getElementById('blitzForm').addEventListener('submit',submitBlitz); document.getElementById('nameForm').addEventListener('submit',e=>{ e.preventDefault(); const name=document.getElementById('nameInput').value.trim(); if(!name) return; data.name=name; save(); }); document.getElementById('changeName').addEventListener('click',()=>{ document.getElementById('nameForm').style.display='flex'; document.getElementById('nameInput').value=data.name||''; document.getElementById('nameInput').focus(); document.getElementById('changeName').hidden=true; }); document.getElementById('profileForm').addEventListener('submit',e=>{ e.preventDefault(); data.name=document.getElementById('profileName').value.trim(); data.age=document.getElementById('profileAge').value.trim(); data.hobbies=document.getElementById('profileHobbies').value.trim(); save(); setScreen('home'); });
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-action]'); if(!a) return; const action=a.dataset.action; if(action==='home'){ if(blitz.active) finishBlitz(); setScreen('home'); } if(action==='learn') startTraining('learn'); if(action==='hard') startTraining('hard'); if(action==='blitz') showBlitzStart(); if(action==='start-blitz') startBlitz(); if(action==='premium') showPremium(); if(action==='premium-train') startTraining('premium',a.dataset.bank); if(action==='gaps') startGapTraining(); if(action==='buddy-look') chooseBuddyLook(a.dataset.look); if(action==='profile'){ document.getElementById('profileName').value=data.name||''; document.getElementById('profileAge').value=data.age||''; document.getElementById('profileHobbies').value=data.hobbies||''; setScreen('profile'); } if(action==='progress') showProgress(); if(action==='reset' && confirm('Wirklich alle Lernstände, XP und Rekorde löschen?')){ data=defaultProgress(); buddySession.summary=''; save(); showProgress(); } });
+  document.getElementById('currentVocabulary').textContent='Aktueller Wortschatz: Buchseiten 221–224 · '+words.length+' Vokabeln';
   renderHome();
 </script>
 </body>
