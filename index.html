@@ -178,7 +178,7 @@
     </div>
     <button class="start-learning" data-action="learn"><span class="start-icon">▶</span><span class="start-copy"><small>Your next step</small><strong>Start Learning</strong><span id="startText">Practice your next words</span></span><span class="start-arrow">›</span></button>
     <aside class="buddy" id="buddyHome" data-mood="ready" data-outfit="classic"><svg class="buddy-art" role="img" aria-label="Dein freundlicher Schimpanse"><use href="#chimp-art"/></svg><div class="buddy-bubble"><small>Dein Lernbegleiter</small><p id="buddyHomeText">Hi! Lass uns zusammen Englisch üben.</p></div></aside>
-    <p class="tiny" id="currentVocabulary">Aktueller Wortschatz: Buchseiten 223–224</p>
+    <p class="tiny" id="currentVocabulary">Aktueller Wortschatz: Buchseiten 224–225</p>
     <div class="quick">
       <div class="card"><small>HEUTE FÄLLIG</small><b id="dueCount">0</b><small>Wörter warten auf dich</small></div>
       <div class="card"><small>BESTE BLITZRunde</small><b id="homeHighscore">0 ⚡</b><small>richtige Antworten</small></div>
@@ -349,10 +349,24 @@
     {id:'maybe',page:224,en:'maybe',de:['vielleicht']},
     {id:'really',page:224,en:'really',de:['wirklich']},
     {id:'always',page:224,en:'always',de:['immer']},
-    {id:'food',page:224,noun:true,en:'food',de:['das essen','essen','die lebensmittel','lebensmittel','das futter','futter']}
+    {id:'food',page:224,noun:true,en:'food',de:['das essen','essen','die lebensmittel','lebensmittel','das futter','futter']},
+    {id:'bad',page:225,en:'bad',de:['schlecht','schlimm']},
+    {id:'grandma',page:225,noun:true,en:'grandma',enAnswers:['grandmother'],de:['die oma','oma','die großmutter','großmutter']},
+    {id:'very-big',page:225,en:'very big',de:['sehr groß']},
+    {id:'brave',page:225,en:'brave',de:['mutig']},
+    {id:'friendly',page:225,en:'friendly',de:['freundlich','nett']},
+    {id:'helpful',page:225,en:'helpful',de:['hilfsbereit','hilfreich','nützlich']},
+    {id:'kind',page:225,en:'kind',de:['nett','freundlich']},
+    {id:'mean',page:225,en:'mean',de:['gemein','fies']},
+    {id:'who',page:225,en:'who',de:['wer']},
+    {id:'sad',page:225,en:'sad',de:['traurig']},
+    {id:'then',page:225,en:'then',de:['dann','danach']},
+    {id:'free',page:225,en:'free',de:['frei','kostenlos']},
+    {id:'today',page:225,en:'today',de:['heute']},
+    {id:'beach',page:225,noun:true,en:'beach',de:['der strand','strand']}
   ];
   // Frühere Einheiten bleiben ausschließlich über Premium erreichbar.
-  const words=lessonWords.filter(word=>word.page===223 || word.page===224);
+  const words=lessonWords.filter(word=>word.page===224 || word.page===225);
   const premiumLessons = [
     {title:'Hello! Nice to meet you',pages:'Buchseite 214',words:[
       {id:'hello',en:'Hello!',de:['hallo','servus']},
@@ -399,7 +413,7 @@
     ]}
   ];
   premiumLessons.push({title:'Classroom phrases',pages:'Buchseite 221',words:lessonWords.slice(0,19)});
-  for(const page of [222,223,224]) premiumLessons.push({title:page===222?'Lessons & classroom':page===223?'Days & subjects':'Subjects & school places',pages:'Buchseite '+page,words:lessonWords.filter(word=>word.page===page)});
+  for(const page of [222,223,224,225]) premiumLessons.push({title:page===222?'Lessons & classroom':page===223?'Days & subjects':page===224?'Subjects & school places':'People, feelings & the beach',pages:'Buchseite '+page,words:lessonWords.filter(word=>word.page===page)});
   const archiveWords = [...new Map(premiumLessons.flatMap(lesson=>lesson.words).map(word=>[word.id,word])).values()];
   // Antworten sind an die jeweilige Satzlücke gebunden: z.B. „listen“ vor „to“.
   const gapExercises = [
@@ -629,7 +643,7 @@
   function showProgress(){ const counts={neu:0,lernen:0,unsicher:0,sicher:0,gemeistert:0}; words.forEach(w=>counts[wordStatus(w)]++); document.getElementById('newN').textContent=counts.neu; document.getElementById('learningN').textContent=counts.lernen; document.getElementById('uncertainN').textContent=counts.unsicher; document.getElementById('safeN').textContent=counts.sicher; document.getElementById('masteredN').textContent=counts.gemeistert; document.getElementById('progressBar').style.width=((counts.sicher+counts.gemeistert)/words.length*100)+'%'; const items=difficult().slice(0,8); const list=document.getElementById('hardList'), empty=document.getElementById('hardEmpty'); list.innerHTML=items.map(x=>'<li><span>'+x.word.en+'</span><span class="status">'+stages[x.r.status]+'</span></li>').join(''); empty.style.display=items.length?'none':'block'; setScreen('progress'); }
   document.getElementById('answerForm').addEventListener('submit',submitTraining); document.getElementById('nextButton').addEventListener('click',nextTraining); document.getElementById('blitzForm').addEventListener('submit',submitBlitz); document.getElementById('nameForm').addEventListener('submit',e=>{ e.preventDefault(); const name=document.getElementById('nameInput').value.trim(); if(!name) return; data.name=name; save(); }); document.getElementById('changeName').addEventListener('click',()=>{ document.getElementById('nameForm').style.display='flex'; document.getElementById('nameInput').value=data.name||''; document.getElementById('nameInput').focus(); document.getElementById('changeName').hidden=true; }); document.getElementById('profileForm').addEventListener('submit',e=>{ e.preventDefault(); data.name=document.getElementById('profileName').value.trim(); data.age=document.getElementById('profileAge').value.trim(); data.hobbies=document.getElementById('profileHobbies').value.trim(); save(); setScreen('home'); });
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-action]'); if(!a) return; const action=a.dataset.action; if(action==='home'){ if(blitz.active) finishBlitz(); setScreen('home'); } if(action==='learn') startTraining('learn'); if(action==='hard') startTraining('hard'); if(action==='blitz') showBlitzStart(); if(action==='start-blitz') startBlitz(); if(action==='premium') showPremium(); if(action==='premium-train') startTraining('premium',a.dataset.bank); if(action==='gaps') startGapTraining(); if(action==='buddy-look') chooseBuddyLook(a.dataset.look); if(action==='profile'){ document.getElementById('profileName').value=data.name||''; document.getElementById('profileAge').value=data.age||''; document.getElementById('profileHobbies').value=data.hobbies||''; setScreen('profile'); } if(action==='progress') showProgress(); if(action==='reset' && confirm('Wirklich alle Lernstände, XP und Rekorde löschen?')){ data=defaultProgress(); buddySession.summary=''; save(); showProgress(); } });
-  document.getElementById('currentVocabulary').textContent='Aktueller Wortschatz: Buchseiten 223–224 · '+words.length+' Vokabeln';
+  document.getElementById('currentVocabulary').textContent='Aktueller Wortschatz: Buchseiten 224–225 · '+words.length+' Vokabeln';
   renderHome();
 </script>
 </body>
